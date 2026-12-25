@@ -1,25 +1,28 @@
 /* ==========================================================================
    晚风集 · 全局样式
-   改配色：只改文件顶部的设计变量即可（浅色在 :root，深色在 :root[data-theme='dark']）
+   黑白灰单色方案：改配色只需改文件顶部的设计变量（浅色在 :root，深色在 :root[data-theme='dark']）
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* 纸感配色 */
-  --bg: #f6f1e7;
-  --bg-elevated: #fbf8f2;
-  --surface: #fdfbf6;
-  --ink: #1f1a15;
-  --ink-soft: #3f382f;
-  --muted: #7d7365;
-  --line: #e1d8c6;
-  --line-strong: #c9bca4;
-  --accent: #b03a2e;
-  --accent-ink: #8f2c22;
-  --accent-soft: #f3e1d9;
-  --seal-text: #fbf8f2;
-  --spidey-blue: #30528c;
+  /* 黑白灰配色 */
+  --bg: #f4f4f2;
+  --bg-elevated: #fafafa;
+  --surface: #ffffff;
+  --ink: #111111;
+  --ink-soft: #2b2b2b;
+  --muted: #6e6e6e;
+  --line: #e2e2e0;
+  --line-strong: #c2c2c0;
+  --accent: #111111;
+  --accent-ink: #111111;
+  --accent-soft: #e9e9e7;
+  --seal-text: #ffffff;
+  --spidey-gray: #6b6b6b;
+  /* 整站蛛网的线条颜色与整体浓度 */
+  --web-ink: #0d0d0d;
+  --web-opacity: 0.42;
 
   /* 字体：全部使用系统字体，不依赖任何外部 CDN，国内访问零阻塞 */
   --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
@@ -40,38 +43,42 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #14110e;
-  --bg-elevated: #1a1612;
-  --surface: #1c1814;
-  --ink: #efe8dc;
-  --ink-soft: #cfc5b5;
-  --muted: #918777;
-  --line: #2c2620;
-  --line-strong: #3f372e;
-  --accent: #e07a63;
-  --accent-ink: #f0a08c;
-  --accent-soft: #33201a;
-  --seal-text: #14110e;
-  --spidey-blue: #7ea6e0;
+  --bg: #101010;
+  --bg-elevated: #161616;
+  --surface: #1a1a1a;
+  --ink: #f2f2f0;
+  --ink-soft: #cfcfcc;
+  --muted: #909090;
+  --line: #2a2a2a;
+  --line-strong: #3d3d3d;
+  --accent: #f2f2f0;
+  --accent-ink: #f2f2f0;
+  --accent-soft: #242424;
+  --seal-text: #101010;
+  --spidey-gray: #a3a3a0;
+  --web-ink: #f2f2f0;
+  --web-opacity: 0.4;
 }
 
 /* 禁用 JavaScript 时跟随系统深色 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #14110e;
-    --bg-elevated: #1a1612;
-    --surface: #1c1814;
-    --ink: #efe8dc;
-    --ink-soft: #cfc5b5;
-    --muted: #918777;
-    --line: #2c2620;
-    --line-strong: #3f372e;
-    --accent: #e07a63;
-    --accent-ink: #f0a08c;
-    --accent-soft: #33201a;
-    --seal-text: #14110e;
-  --spidey-blue: #7ea6e0;
+    --bg: #101010;
+    --bg-elevated: #161616;
+    --surface: #1a1a1a;
+    --ink: #f2f2f0;
+    --ink-soft: #cfcfcc;
+    --muted: #909090;
+    --line: #2a2a2a;
+    --line-strong: #3d3d3d;
+    --accent: #f2f2f0;
+    --accent-ink: #f2f2f0;
+    --accent-soft: #242424;
+    --seal-text: #101010;
+    --spidey-gray: #a3a3a0;
+    --web-ink: #f2f2f0;
+    --web-opacity: 0.4;
   }
 }
 
@@ -276,6 +283,43 @@ button {
   display: block;
 }
 
+/* ---------- 整站蛛网背景（所有页面共用） ---------- */
+
+.site-web {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--web-ink);
+  opacity: var(--web-opacity);
+  /* 右上角最清晰，越往左下越淡，不抢正文的注意力 */
+  -webkit-mask-image: radial-gradient(140% 140% at 100% 0, #000 0%, #000 34%, rgba(0, 0, 0, 0.52) 100%);
+  mask-image: radial-gradient(140% 140% at 100% 0, #000 0%, #000 34%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+.site-web svg {
+  width: 100%;
+  height: 100%;
+}
+
+.site-web .web-ray {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-web .web-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.05;
+  stroke-opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
 /* ---------- 首页 Hero ---------- */
 
 .hero {
@@ -283,8 +327,8 @@ button {
   isolation: isolate;
   overflow: hidden;
   padding: 92px 0 62px;
-  background: #0e0d0c;
-  color: #f6f3ed;
+  background: #0a0a0a;
+  color: #f6f6f3;
 }
 
 .kicker {
@@ -353,65 +397,67 @@ button {
 
 /* 黑白 Hero：黑底白字，标题第二行做成描边空心字 */
 .hero .kicker {
-  color: #e8e3d9;
+  color: #d9d9d5;
 }
 
 .hero h1,
 .hero h1 .accent {
-  color: #f7f4ee;
+  color: #fafaf7;
 }
 
 @supports (-webkit-text-stroke: 1px #000) {
   .hero h1 .accent {
     color: transparent;
-    -webkit-text-stroke: 1.6px #f7f4ee;
+    -webkit-text-stroke: 1.6px #fafaf7;
   }
 }
 
 .hero .lede {
-  color: #b8b2a7;
+  color: #b4b4af;
 }
 
-/* 铺满整个 Hero 的蛛网：右上角为圆心，随容器等比裁剪，向远端渐隐 */
+/* 铺满整个 Hero 的蛛网：与整站背景共用同一套几何，右上角为圆心，向远端渐隐 */
 .hero-web {
   position: absolute;
   inset: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
-  color: #f6f3ed;
-  opacity: 0.4;
+  color: #f6f6f3;
+  opacity: 0.52;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(120% 140% at 100% 0, #000 0%, #000 42%, rgba(0, 0, 0, 0.44) 100%);
-  mask-image: radial-gradient(120% 140% at 100% 0, #000 0%, #000 42%, rgba(0, 0, 0, 0.44) 100%);
+  -webkit-mask-image: radial-gradient(140% 140% at 100% 0, #000 0%, #000 40%, rgba(0, 0, 0, 0.5) 100%);
+  mask-image: radial-gradient(140% 140% at 100% 0, #000 0%, #000 40%, rgba(0, 0, 0, 0.5) 100%);
 }
 
 .hero-web .web-ray {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1;
-  stroke-opacity: 0.62;
+  stroke-width: 1.15;
+  stroke-opacity: 0.6;
   stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .hero-web .web-ring {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.1;
+  stroke-width: 1.25;
   stroke-opacity: 0.86;
+  vector-effect: non-scaling-stroke;
 }
 
-/* 垂下来的小蜘蛛（按钮：可点击） */
+/* 垂下来的大蜘蛛（按钮：可点击） */
 .hero-spider {
   position: absolute;
-  top: -12px;
-  right: calc(max(0px, (100% - 1040px) / 2) + 240px);
+  top: -14px;
+  right: calc(max(0px, (100% - 1040px) / 2) + 196px);
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0;
-  color: var(--ink);
+  color: #f6f6f3;
   transform-origin: 50% 0;
   animation: spider-sway 5.6s ease-in-out infinite alternate;
   -webkit-tap-highlight-color: transparent;
@@ -423,23 +469,23 @@ button {
 
 .hero-spider:focus-visible {
   border-radius: 12px;
-  outline-color: #f6f3ed;
+  outline-color: #f6f6f3;
   outline-offset: 2px;
 }
 
 .spider-thread {
   display: block;
-  width: 1.5px;
-  height: 84px;
-  background: linear-gradient(180deg, rgba(246, 243, 237, 0.55), var(--spidey-blue));
+  width: 2px;
+  height: 132px;
+  background: linear-gradient(180deg, rgba(246, 246, 243, 0.65), var(--spidey-gray));
 }
 
 .spider-body {
   display: block;
-  width: 54px;
-  height: 48px;
-  margin-top: -3px;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+  width: 96px;
+  height: auto;
+  margin-top: -4px;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
 }
 
 .spider-body .spider-eye {
@@ -447,21 +493,21 @@ button {
   transform-origin: center;
 }
 
-/* 漫画拟声词气泡 */
+/* 漫画拟声词气泡：白底黑字 */
 .thwip {
   position: absolute;
-  top: 92px;
-  right: 44px;
-  padding: 9px 18px;
+  top: 152px;
+  right: 70px;
+  padding: 11px 22px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.08em;
   line-height: 1;
   white-space: nowrap;
-  color: #fff;
-  background: #d6402b;
+  color: #0a0a0a;
+  background: #f5f5f2;
   clip-path: polygon(
     2% 38%, 14% 24%, 6% 6%, 26% 14%, 38% 0, 50% 12%, 66% 2%, 74% 16%, 94% 8%, 90% 28%,
     100% 42%, 88% 56%, 96% 76%, 76% 72%, 68% 92%, 52% 80%, 36% 96%, 28% 78%, 8% 88%,
@@ -491,7 +537,7 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.98rem;
-  color: #ded8cc;
+  color: #dededa;
 }
 
 .hero-motto::before {
@@ -499,7 +545,7 @@ button {
   align-self: center;
   width: 22px;
   height: 1px;
-  background: #f6f3ed;
+  background: #f6f6f3;
   opacity: 0.55;
 }
 
@@ -509,7 +555,7 @@ button {
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #989285;
+  color: #90908c;
 }
 
 @keyframes spider-sway {
@@ -822,7 +868,7 @@ a.tag:hover {
   margin: 0 0 12px;
   font-size: 12.5px;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .about-card .bio {
@@ -1452,7 +1498,7 @@ a.tag:hover {
   }
 
   .hero-spider {
-    right: calc(max(0px, (100% - 1040px) / 2) + 200px);
+    right: calc(max(0px, (100% - 1040px) / 2) + 148px);
   }
 }
 
@@ -1490,8 +1536,12 @@ a.tag:hover {
     padding: 52px 0 36px;
   }
 
+  .site-web {
+    opacity: 0.3;
+  }
+
   .hero-web {
-    opacity: 0.42;
+    opacity: 0.5;
   }
 
   .hero h1 .accent {
@@ -1500,23 +1550,23 @@ a.tag:hover {
 
   .hero-spider {
     top: -10px;
-    right: 48px;
+    right: 26px;
   }
 
   .spider-thread {
-    height: 52px;
+    height: 64px;
+    width: 1.5px;
   }
 
   .spider-body {
-    width: 44px;
-    height: 39px;
+    width: 62px;
   }
 
   .thwip {
-    top: 62px;
-    right: 36px;
-    padding: 7px 14px;
-    font-size: 10.5px;
+    top: 96px;
+    right: 42px;
+    padding: 8px 16px;
+    font-size: 11px;
   }
 
   .kicker {

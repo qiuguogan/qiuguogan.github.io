@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE } from '../config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Web from '../components/Web.astro';
 
 interface Props {
   title?: string;
@@ -28,8 +29,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={pageTitle} />
@@ -54,6 +55,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
     </script>
   </head>
   <body>
+    <!-- 整站蛛网背景：固定铺满视口，位于所有内容之下 -->
+    <div class="site-web">
+      <Web />
+    </div>
     <Header />
     <main>
       <slot />

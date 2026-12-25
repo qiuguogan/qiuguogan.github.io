@@ -1,0 +1,53 @@
+---
+// 全站共用的蛛网：以右上角 (1000, 0) 为圆心，向 90°~180° 方向辐射。
+// viewBox 用 1000×1000 的正方形配合 slice，保证在任何尺寸的容器里都贴着右上角等比铺满；
+// 首页 Hero 与整站背景使用同一套几何，因此在桌面端能跨过分区边界无缝衔接。
+const CX = 1000;
+const CY = 0;
+const RAYS = 18;
+const MAX_R = 1500;
+
+const polar = (r: number, deg: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)] as const;
+};
+
+const angles = Array.from({ length: RAYS + 1 }, (_, i) => 90 + (90 / RAYS) * i);
+const radii = Array.from({ length: 26 }, (_, i) => 52 + i * 56);
+
+const rays = angles.map((deg) => {
+  const [x, y] = polar(MAX_R, deg);
+  return `M${CX} ${CY} L${x.toFixed(1)} ${y.toFixed(1)}`;
+});
+
+const rings = radii.map((r) => {
+  let d = '';
+  for (let i = 0; i < angles.length - 1; i++) {
+    const a = angles[i];
+    const b = angles[i + 1];
+    const [x1, y1] = polar(r, a);
+    const [x2, y2] = polar(r, b);
+    // 控制点稍向圆心收，让每一段蛛丝呈微微内凹的弧线
+    const [cx, cy] = polar(r * 0.94, (a + b) / 2);
+    d += `${i === 0 ? 'M' : ''}${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
+  }
+  return d.trim();
+});
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 1000 1000"
+  preserveAspectRatio="xMaxYMin slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  {rays.map((d) => <path class="web-ray" d={d}></path>)}
+  {rings.map((d) => <path class="web-ring" d={d}></path>)}
+</svg>
