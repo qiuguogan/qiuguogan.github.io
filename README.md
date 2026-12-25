@@ -78,6 +78,8 @@ draft: false        # 设为 true 则不会发布
 
 ### GitHub Pages（附带自动流水线）
 
+> 当前部署：<https://qiuguogan.github.io>（仓库 `qiuguogan/qiuguogan.github.io`，Pages Source 已设为 GitHub Actions，推送 `main` 即自动构建发布）。
+
 1. 在 GitHub 新建公开仓库，把本项目推送到 `main` 分支。
 2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 3. 推送后 `.github/workflows/deploy.yml` 会自动构建并发布。
