@@ -19,6 +19,7 @@
   --accent-ink: #8f2c22;
   --accent-soft: #f3e1d9;
   --seal-text: #fbf8f2;
+  --spidey-blue: #30528c;
 
   /* 字体：全部使用系统字体，不依赖任何外部 CDN，国内访问零阻塞 */
   --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
@@ -51,6 +52,7 @@
   --accent-ink: #f0a08c;
   --accent-soft: #33201a;
   --seal-text: #14110e;
+  --spidey-blue: #7ea6e0;
 }
 
 /* 禁用 JavaScript 时跟随系统深色 */
@@ -69,6 +71,7 @@
     --accent-ink: #f0a08c;
     --accent-soft: #33201a;
     --seal-text: #14110e;
+  --spidey-blue: #7ea6e0;
   }
 }
 
@@ -339,6 +342,214 @@ button {
 .issue-bar .dot {
   color: var(--accent);
   margin: 0 6px;
+}
+
+/* ---------- 首页 · 蜘蛛侠彩蛋 ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* 右上角放射状蛛网：以右上角为圆心，蒙版让边缘自然淡出 */
+.hero-web {
+  position: absolute;
+  top: -18px;
+  right: -8px;
+  z-index: -1;
+  width: min(430px, 44vw);
+  height: auto;
+  color: var(--accent);
+  opacity: 0.42;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0%, #000 44%, transparent 78%);
+  mask-image: radial-gradient(circle at 100% 0, #000 0%, #000 44%, transparent 78%);
+}
+
+.hero-web .web-ray {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-opacity: 0.7;
+  stroke-linecap: round;
+}
+
+.hero-web .web-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+}
+
+/* 垂下来的小蜘蛛（按钮：可点击） */
+.hero-spider {
+  position: absolute;
+  top: -14px;
+  right: clamp(56px, 21%, 212px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  color: var(--ink);
+  transform-origin: 50% 0;
+  animation: spider-sway 5.6s ease-in-out infinite alternate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-spider:hover {
+  animation-duration: 2.4s;
+}
+
+.hero-spider:focus-visible {
+  border-radius: 12px;
+  outline-offset: 2px;
+}
+
+.spider-thread {
+  display: block;
+  width: 1.5px;
+  height: 84px;
+  background: linear-gradient(180deg, var(--line-strong), var(--spidey-blue));
+}
+
+.spider-body {
+  display: block;
+  width: 54px;
+  height: 48px;
+  margin-top: -3px;
+  filter: drop-shadow(0 5px 6px rgba(31, 26, 21, 0.18));
+}
+
+.spider-body .spider-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 漫画拟声词气泡 */
+.thwip {
+  position: absolute;
+  top: 92px;
+  right: 44px;
+  padding: 9px 18px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--seal-text);
+  background: var(--accent);
+  clip-path: polygon(
+    2% 38%, 14% 24%, 6% 6%, 26% 14%, 38% 0, 50% 12%, 66% 2%, 74% 16%, 94% 8%, 90% 28%,
+    100% 42%, 88% 56%, 96% 76%, 76% 72%, 68% 92%, 52% 80%, 36% 96%, 28% 78%, 8% 88%,
+    12% 64%, 0 52%
+  );
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.6);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+}
+
+.hero-spider.is-thwip .thwip {
+  animation: thwip-pop 0.95s var(--ease) both;
+}
+
+.hero-spider.is-thwip {
+  animation: spider-swing 0.95s var(--ease);
+}
+
+/* Hero 导语下方的座右铭 */
+.hero-motto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 22px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.hero-motto::before {
+  content: '';
+  align-self: center;
+  width: 22px;
+  height: 1px;
+  background: var(--spidey-blue);
+}
+
+.hero-motto span {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@keyframes spider-sway {
+  from {
+    transform: rotate(-3.2deg);
+  }
+  to {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes spider-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-13deg);
+  }
+  46% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes thwip-pop {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1.12);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.94) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spider,
+  .hero-spider:hover {
+    animation: none;
+  }
+
+  .hero-spider.is-thwip {
+    animation: none;
+  }
+
+  .hero-spider.is-thwip .thwip {
+    animation: none;
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
 }
 
 /* ---------- 首页主体网格 ---------- */
@@ -1216,6 +1427,14 @@ a.tag:hover {
   .hero {
     padding: 66px 0 42px;
   }
+
+  .hero-web {
+    width: min(300px, 40vw);
+  }
+
+  .hero-spider {
+    right: clamp(36px, 14%, 120px);
+  }
 }
 
 @media (max-width: 620px) {
@@ -1250,6 +1469,34 @@ a.tag:hover {
 
   .hero {
     padding: 52px 0 36px;
+  }
+
+  .hero-web {
+    top: -8px;
+    right: -6px;
+    width: 190px;
+    opacity: 0.36;
+  }
+
+  .hero-spider {
+    top: -10px;
+    right: 28px;
+  }
+
+  .spider-thread {
+    height: 52px;
+  }
+
+  .spider-body {
+    width: 44px;
+    height: 39px;
+  }
+
+  .thwip {
+    top: 62px;
+    right: 36px;
+    padding: 7px 14px;
+    font-size: 10.5px;
   }
 
   .kicker {
