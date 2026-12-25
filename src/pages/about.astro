@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.title} 和它的作者`}>
+  <div class="page">
+    <header class="page-head">
+      <p class="kicker">About</p>
+      <h1>关于这个博客</h1>
+      <p>写给未来的自己，也写给偶然路过这里的你。</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        你好，我是 <strong>{SITE.author}</strong>。这里是「{SITE.title}」——我的个人博客，一个不需要服务器、不依赖任何平台的小站。
+      </p>
+      <p>
+        白天写代码，晚上写点字。我在这里记录技术上的思考、生活里的片段，以及那些还没想明白、但值得写下来慢慢想的问题。
+      </p>
+
+      <blockquote>
+        <p>把想法写下来，是对抗遗忘最温柔的方式。</p>
+      </blockquote>
+
+      <h2>这里会写什么</h2>
+      <ul>
+        <li><strong>技术笔记</strong>：踩过的坑、读过的源码、折腾明白的道理；</li>
+        <li><strong>生活随笔</strong>：旅途、书影音，和那些没什么用但很可爱的瞬间；</li>
+        <li><strong>未完成的想法</strong>：半成品的思考，欢迎来信一起补完。</li>
+      </ul>
+
+      <h2>这个站是怎么搭的</h2>
+      <p>
+        整站用 Astro 构建，文章是纯 Markdown 文件，构建后是一堆静态页面，放在任何静态托管平台上就能运行。没有数据库，没有后台，也没有需要操心的服务器。
+      </p>
+    </div>
+
+    <ul class="info-list">
+      <li><span class="k">作者</span><span class="v">{SITE.author}</span></li>
+      <li><span class="k">主题</span><span class="v">{SITE.tagline}</span></li>
+      <li>
+        <span class="k">订阅</span>
+        <span class="v"><a href="/rss.xml">RSS</a> · <a href={SITE.social.github} target="_blank" rel="noopener">GitHub</a></span>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>

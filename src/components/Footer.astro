@@ -1,0 +1,16 @@
+---
+import { SITE } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p class="footer-brand">© {year} {SITE.title} · 用文字抵抗遗忘</p>
+    <div class="footer-links">
+      <a href="/rss.xml">RSS 订阅</a>
+      <a href="/about/">关于</a>
+      <a href={SITE.social.github} target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>

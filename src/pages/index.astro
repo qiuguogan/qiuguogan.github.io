@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, HERO } from '../config';
+import { collectTags, formatDate, sortPosts, tagUrl } from '../utils';
+
+const posts = sortPosts(await getCollection('blog'));
+const tags = collectTags(posts);
+const latestDate = posts.length ? formatDate(posts[0].data.pubDate).dot : formatDate(new Date()).dot;
+const issueNo = String(posts.length).padStart(3, '0');
+---
+
+<BaseLayout>
+  <div class="container">
+    <section class="hero">
+      <p class="kicker reveal">{HERO.kicker}</p>
+      <h1 class="reveal reveal-2">
+        <span class="line">{HERO.titleLine1}</span>
+        <span class="line accent">{HERO.titleLine2}</span>
+      </h1>
+      <p class="lede reveal reveal-3">{HERO.lede}</p>
+    </section>
+
+    <div class="issue-bar reveal reveal-4">
+      <span>{SITE.title}<span class="dot">·</span>第 {issueNo} 期</span>
+      <span>更新于 {latestDate}</span>
+    </div>
+
+    <div class="home-grid">
+      <section aria-label="文章列表">
+        <div class="section-head">
+          <h2>最新文章</h2>
+          <span class="count">共 {posts.length} 篇</span>
+        </div>
+        <PostList posts={posts} />
+      </section>
+
+      <aside class="aside" aria-label="侧栏">
+        <section class="card about-card">
+          <p class="card-label">About</p>
+          <div class="avatar" aria-hidden="true">{SITE.author.slice(0, 1)}</div>
+          <p class="name">{SITE.author}</p>
+          <p class="role">{SITE.tagline}</p>
+          <p class="bio">{SITE.bio}</p>
+          <a class="card-link" href="/about/">了解更多 <span aria-hidden="true">→</span></a>
+        </section>
+
+        {
+          tags.length > 0 && (
+            <section class="card">
+              <p class="card-label">Tags</p>
+              <div class="tag-cloud">
+                {tags.map((tag) => (
+                  <a href={tagUrl(tag.name)}>
+                    {tag.name}
+                    <span class="count">{tag.count}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section class="card subscribe-card">
+          <p class="card-label">Subscribe</p>
+          <h3>订阅更新</h3>
+          <p>用一个 RSS 阅读器订阅「{SITE.title}」，新文章出炉时第一时间读到，不经过任何算法。</p>
+          <a class="btn-light" href="/rss.xml">RSS 订阅 <span aria-hidden="true">↗</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
