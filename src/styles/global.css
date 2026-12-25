@@ -279,7 +279,12 @@ button {
 /* ---------- 首页 Hero ---------- */
 
 .hero {
-  padding: 92px 0 54px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 92px 0 62px;
+  background: #0e0d0c;
+  color: #f6f3ed;
 }
 
 .kicker {
@@ -346,45 +351,61 @@ button {
 
 /* ---------- 首页 · 蜘蛛侠彩蛋 ---------- */
 
-.hero {
-  position: relative;
-  isolation: isolate;
+/* 黑白 Hero：黑底白字，标题第二行做成描边空心字 */
+.hero .kicker {
+  color: #e8e3d9;
 }
 
-/* 右上角放射状蛛网：以右上角为圆心，蒙版让边缘自然淡出 */
+.hero h1,
+.hero h1 .accent {
+  color: #f7f4ee;
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .hero h1 .accent {
+    color: transparent;
+    -webkit-text-stroke: 1.6px #f7f4ee;
+  }
+}
+
+.hero .lede {
+  color: #b8b2a7;
+}
+
+/* 铺满整个 Hero 的蛛网：右上角为圆心，随容器等比裁剪，向远端渐隐 */
 .hero-web {
   position: absolute;
-  top: -18px;
-  right: -8px;
+  inset: 0;
   z-index: -1;
-  width: min(430px, 44vw);
-  height: auto;
-  color: var(--accent);
-  opacity: 0.42;
+  width: 100%;
+  height: 100%;
+  color: #f6f3ed;
+  opacity: 0.4;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0%, #000 44%, transparent 78%);
-  mask-image: radial-gradient(circle at 100% 0, #000 0%, #000 44%, transparent 78%);
+  -webkit-mask-image: radial-gradient(120% 140% at 100% 0, #000 0%, #000 42%, rgba(0, 0, 0, 0.44) 100%);
+  mask-image: radial-gradient(120% 140% at 100% 0, #000 0%, #000 42%, rgba(0, 0, 0, 0.44) 100%);
 }
 
 .hero-web .web-ray {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.1;
-  stroke-opacity: 0.7;
+  stroke-width: 1;
+  stroke-opacity: 0.62;
   stroke-linecap: round;
 }
 
 .hero-web .web-ring {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.15;
+  stroke-width: 1.1;
+  stroke-opacity: 0.86;
 }
 
 /* 垂下来的小蜘蛛（按钮：可点击） */
 .hero-spider {
   position: absolute;
-  top: -14px;
-  right: clamp(56px, 21%, 212px);
+  top: -12px;
+  right: calc(max(0px, (100% - 1040px) / 2) + 240px);
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -402,6 +423,7 @@ button {
 
 .hero-spider:focus-visible {
   border-radius: 12px;
+  outline-color: #f6f3ed;
   outline-offset: 2px;
 }
 
@@ -409,7 +431,7 @@ button {
   display: block;
   width: 1.5px;
   height: 84px;
-  background: linear-gradient(180deg, var(--line-strong), var(--spidey-blue));
+  background: linear-gradient(180deg, rgba(246, 243, 237, 0.55), var(--spidey-blue));
 }
 
 .spider-body {
@@ -417,7 +439,7 @@ button {
   width: 54px;
   height: 48px;
   margin-top: -3px;
-  filter: drop-shadow(0 5px 6px rgba(31, 26, 21, 0.18));
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
 }
 
 .spider-body .spider-eye {
@@ -438,8 +460,8 @@ button {
   letter-spacing: 0.08em;
   line-height: 1;
   white-space: nowrap;
-  color: var(--seal-text);
-  background: var(--accent);
+  color: #fff;
+  background: #d6402b;
   clip-path: polygon(
     2% 38%, 14% 24%, 6% 6%, 26% 14%, 38% 0, 50% 12%, 66% 2%, 74% 16%, 94% 8%, 90% 28%,
     100% 42%, 88% 56%, 96% 76%, 76% 72%, 68% 92%, 52% 80%, 36% 96%, 28% 78%, 8% 88%,
@@ -469,7 +491,7 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.98rem;
-  color: var(--ink-soft);
+  color: #ded8cc;
 }
 
 .hero-motto::before {
@@ -477,7 +499,8 @@ button {
   align-self: center;
   width: 22px;
   height: 1px;
-  background: var(--spidey-blue);
+  background: #f6f3ed;
+  opacity: 0.55;
 }
 
 .hero-motto span {
@@ -486,7 +509,7 @@ button {
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #989285;
 }
 
 @keyframes spider-sway {
@@ -1428,12 +1451,8 @@ a.tag:hover {
     padding: 66px 0 42px;
   }
 
-  .hero-web {
-    width: min(300px, 40vw);
-  }
-
   .hero-spider {
-    right: clamp(36px, 14%, 120px);
+    right: calc(max(0px, (100% - 1040px) / 2) + 200px);
   }
 }
 
@@ -1472,15 +1491,16 @@ a.tag:hover {
   }
 
   .hero-web {
-    top: -8px;
-    right: -6px;
-    width: 190px;
-    opacity: 0.36;
+    opacity: 0.42;
+  }
+
+  .hero h1 .accent {
+    -webkit-text-stroke-width: 1.2px;
   }
 
   .hero-spider {
     top: -10px;
-    right: 28px;
+    right: 48px;
   }
 
   .spider-thread {

@@ -10,16 +10,16 @@ const tags = collectTags(posts);
 const latestDate = posts.length ? formatDate(posts[0].data.pubDate).dot : formatDate(new Date()).dot;
 const issueNo = String(posts.length).padStart(3, '0');
 
-// 右上角蛛网：以 (360, 0) 为圆心，向 90°~180° 方向发散，构建时直接算出路径
-const WEB = { cx: 360, cy: 0, rays: 10 };
+// 首页 Hero 的蛛网：以右上角为圆心向 90°~180° 铺满整块 Hero（viewBox 1000×520，slice 等比裁剪）
+const WEB = { cx: 1000, cy: 0, rays: 14, maxR: 1160 };
 const polar = (r: number, deg: number) => {
   const rad = (deg * Math.PI) / 180;
   return [WEB.cx + r * Math.cos(rad), WEB.cy + r * Math.sin(rad)] as const;
 };
 const rayAngles = Array.from({ length: WEB.rays + 1 }, (_, i) => 90 + (90 / WEB.rays) * i);
-const ringRadii = [50, 88, 126, 164, 202, 240, 278, 316];
+const ringRadii = Array.from({ length: 17 }, (_, i) => 70 + i * 66);
 const webRays = rayAngles.map((deg) => {
-  const [x, y] = polar(330, deg);
+  const [x, y] = polar(WEB.maxR, deg);
   return `M${WEB.cx} ${WEB.cy} L${x.toFixed(1)} ${y.toFixed(1)}`;
 });
 const webRings = ringRadii.map((r) => {
@@ -30,7 +30,7 @@ const webRings = ringRadii.map((r) => {
     const [x1, y1] = polar(r, a);
     const [x2, y2] = polar(r, b);
     // 控制点稍向圆心收，让每一段蛛丝呈微微内凹的弧线
-    const [cx, cy] = polar(r * 0.9, (a + b) / 2);
+    const [cx, cy] = polar(r * 0.93, (a + b) / 2);
     d += `${i === 0 ? 'M' : ''}${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
   }
   return d.trim();
@@ -38,13 +38,19 @@ const webRings = ringRadii.map((r) => {
 ---
 
 <BaseLayout>
-  <div class="container">
-    <section class="hero">
-      <svg class="hero-web" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
-        {webRays.map((d) => <path class="web-ray" d={d}></path>)}
-        {webRings.map((d) => <path class="web-ring" d={d}></path>)}
-      </svg>
+  <section class="hero">
+    <svg
+      class="hero-web"
+      viewBox="0 0 1000 520"
+      preserveAspectRatio="xMaxYMin slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {webRays.map((d) => <path class="web-ray" d={d}></path>)}
+      {webRings.map((d) => <path class="web-ring" d={d}></path>)}
+    </svg>
 
+    <div class="container hero-inner">
       <button
         class="hero-spider"
         id="hero-spider"
@@ -107,8 +113,10 @@ const webRings = ringRadii.map((r) => {
       <p class="hero-motto reveal reveal-4">
         能力越大，责任越大。<span lang="en">With great power comes great responsibility.</span>
       </p>
-    </section>
+    </div>
+  </section>
 
+  <div class="container">
     <div class="issue-bar reveal reveal-4">
       <span>{SITE.title}<span class="dot">·</span>第 {issueNo} 期</span>
       <span>更新于 {latestDate}</span>
